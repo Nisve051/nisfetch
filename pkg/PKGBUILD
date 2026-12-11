@@ -3,11 +3,11 @@ pkgver=3.13.11
 pkgrel=1
 pkgdesc='System information fetch tool'
 arch=('x86_64')
-url='https://github.com/Nisve051/nisvefetch'
+url='https://github.com/cyber-dream/nisvefetch'
 license=('MIT')
 depends=('libpng' 'giflib' 'zlib')
 makedepends=('cmake')
-source=("git+$url.git")
+source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
 build() {

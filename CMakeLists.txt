@@ -14,10 +14,10 @@ find_package(PNG REQUIRED)
 find_package(GIF REQUIRED)
 find_package(ZLIB REQUIRED)
 
-add_executable(nisfetch nisfetch.c)
+add_executable(nisfetch src/nisfetch.c)
 
 target_include_directories(nisfetch PRIVATE
-  ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/src
   ${GIF_INCLUDE_DIR})
 
 target_compile_options(nisfetch PRIVATE -pipe -Wall -Wextra)
