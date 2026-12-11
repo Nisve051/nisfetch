@@ -223,6 +223,37 @@ For permanent Bash configuration:
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 ```
 
+#### Build with CMake
+
+Instead of `install.sh`, the project can be built directly with CMake (3.13 or newer):
+
+```bash
+cmake -S . -B build
+cmake --build build
+./build/nisfetch --version
+```
+
+The binary is produced at `build/nisfetch`. CMake only builds the program and does not install it. The build uses the same flags as the installer (`-std=c11 -O2 -Wall -Wextra`) and links against `libpng`, `giflib`, `zlib`, `libm` and `libdl`.
+
+#### Build an Arch Linux package
+
+The repository includes a `PKGBUILD` that builds the package with CMake from the local checkout, so nothing is cloned or downloaded:
+
+```bash
+makepkg -f      # build the package only
+makepkg -si     # build and install it with pacman
+```
+
+To install an already built package:
+
+```bash
+sudo pacman -U nisfetch-*-x86_64.pkg.tar.zst
+```
+
+`makepkg` places `src/`, `pkg/` and the `*.pkg.tar.zst` files next to the `PKGBUILD`. The package installs the binary to `/usr/bin/nisfetch`, the license to `/usr/share/licenses/nisfetch/` and the example configuration to `/usr/share/doc/nisfetch/`.
+
+Unlike `install.sh`, the package does not prepare the Pacman package index. It is created on the first run.
+
 ### 4.2. Debian / Ubuntu
 
 Install build dependencies:
@@ -346,7 +377,7 @@ The default compilation command uses options equivalent to:
 
 ```bash
 cc -std=c11 -O2 -pipe -Wall -Wextra \
-  nisfetch.c \
+  src/nisfetch.c \
   -o nisfetch \
   -lm -lpng -lgif -lz -ldl
 ```

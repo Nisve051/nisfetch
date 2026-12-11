@@ -47,7 +47,7 @@ trap 'exit 1' 1 2 3 15
 
 printf 'Building NISFETCH 3.13.11 with %s...\n' "$compiler"
 if ! "$compiler" -std=c11 -O2 -pipe -Wall -Wextra \
-  nisfetch.c -o "$build_dir/nisfetch" -lm -lpng -lgif -lz -ldl; then
+  src/nisfetch.c -o "$build_dir/nisfetch" -lm -lpng -lgif -lz -ldl; then
   printf '%s\n' 'Build failed. Install a C compiler, libpng, giflib and zlib development files:' >&2
   printf '%s\n' '  Arch:   sudo pacman -S --needed base-devel libpng giflib zlib' >&2
   printf '%s\n' '  Debian: sudo apt install build-essential libpng-dev libgif-dev zlib1g-dev' >&2
