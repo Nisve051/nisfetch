@@ -1,0 +1,55 @@
+{
+  // NISFETCH 3.13.9 — flexible JSONC configuration (comments and trailing commas supported).
+  // Keep "preset" and "modules" unset to retain Linux/Android/Termux adaptive defaults.
+  // "preset": "balanced",      // auto, compact, balanced, hardware, network, phone, full.
+
+  "packagesMode": "full",      // full = native + AUR; fast = all Pacman packages (Fastfetch-style).
+
+  "logo": {
+    "enabled": true,
+    "type": "tux",             // Or arch, debian, manjaro, android, etc.
+    "image": "",               // Absolute PNG path replaces built-in logo.
+    "autoScale": true,
+    "width": 0                // 0 = responsive width.
+  },
+
+  "display": {
+    "format": "text",         // text = pretty terminal; json = machine-readable (no artwork).
+    "theme": "vivid",           // vivid, soft, mono, ice, forest, rose, classic (bright = vivid).
+    "themeBrightness": 100,      // 20..180; 100 = original, 70 = dimmer, 130 = lighter.
+    "keyBold": true,
+    "valueBold": true,         // Brighter white values by default.
+    "gap": 4,                 // Logo-to-text spacing (0–12).
+    "labelWidth": 16,         // Labels align to this column (8–32).
+    "palette": true,
+    "paletteIndent": 10,      // Palette distance from logo (0–32).
+    // Exact RGB overrides (uncomment to use):
+    // "keyColor": "#ffda78",
+    // "valueColor": "#ffffff",
+    // "titleColor": "#ffffff",  // Optional: otherwise follows keyColor/theme.
+    // "separatorColor": "#c6d6e6",
+  },
+
+  // Rename individual labels without changing their module identifiers.
+  "moduleLabels": {
+    // "cpu": "Processor",
+    // "memory": "RAM",
+    // "disk": "System Disk",
+  },
+
+  // Change just the colored label, or just the value, per module.
+  "moduleColors": {
+    // "cpu": "#ffbc63",
+    // "gpu": "#b0e2ff",
+  },
+  "moduleValueColors": {
+    // "memory": "#ffffff",
+  },
+
+  "hiddenModules": [
+    // "wmtheme", "plasmatheme"
+  ]
+
+  // To force a custom layout, add a comma after hiddenModules and uncomment:
+  // "modules": ["title", "separator", "os", "kernel", "cpu", "gpu", "memory"]
+}
